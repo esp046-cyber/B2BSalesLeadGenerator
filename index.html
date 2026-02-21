@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<meta name="description" content="B2B Sales Lead Generator - Complete Learning PWA for UK Market">
+<title>LeadGen Pro | B2B Sales Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f172a;
+    --bg2: #1e293b;
+    --bg3: #334155;
+    --card: #1e293b;
+    --card2: #263248;
+    --border: rgba(255,255,255,0.11);
+    --accent: #60a5fa;
+    --accent2: #818cf8;
+    --accent3: #34d399;
+    --accent4: #fbbf24;
+    --accent5: #f87171;
+    --text: #f1f5f9;
+    --text2: #b0bccc;
+    --text3: #8899aa;
+    --nav-h: 64px;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+  .light {
+    --bg: #f0f4ff;
+    --bg2: #e4eafc;
+    --bg3: #c8d3ee;
+    --card: #ffffff;
+    --card2: #f8faff;
+    --border: rgba(0,0,0,0.13);
+    --accent: #2563eb;
+    --accent2: #4f46e5;
+    --accent3: #059669;
+    --accent4: #d97706;
+    --accent5: #dc2626;
+    --text: #0f172a;
+    --text2: #374151;
+    --text3: #6b7280;
+    --shadow: 0 4px 24px rgba(59,130,246,0.1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background 0.3s, color 0.3s;
+  }
+  h1,h2,h3,h4 { font-family: 'Space Grotesk', sans-serif; }
+
+  /* ---- TOP BAR ---- */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: 56px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px;
+    backdrop-filter: blur(10px);
+  }
+  .topbar-logo { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; color: var(--accent); letter-spacing: -0.5px; }
+  .topbar-logo span { color: var(--text2); font-weight: 400; }
+  .topbar-actions { display: flex; gap: 10px; align-items: center; }
+  .theme-btn {
+    background: var(--bg3); border: none; color: var(--text); cursor: pointer;
+    border-radius: 8px; padding: 6px 10px; font-size: 16px; transition: all 0.2s;
+  }
+  .theme-btn:hover { background: var(--accent); }
+  .progress-badge {
+    background: var(--accent3); color: #fff; border-radius: 20px;
+    padding: 3px 10px; font-size: 12px; font-weight: 600;
+  }
+
+  /* ---- MAIN CONTENT ---- */
+  .main { padding: 72px 0 calc(var(--nav-h) + 16px) 0; min-height: 100vh; }
+  .page { display: none; padding: 16px; max-width: 800px; margin: 0 auto; animation: fadeIn 0.3s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ---- BOTTOM NAV ---- */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+    height: var(--nav-h);
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    display: flex; align-items: stretch;
+    padding: 0 4px;
+  }
+  .nav-item {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    cursor: pointer; border: none; background: transparent; color: var(--text3);
+    transition: all 0.2s; border-radius: 12px; margin: 4px 2px; gap: 2px;
+  }
+  .nav-item { position: relative; }
+  .nav-item.active { color: var(--accent); background: rgba(96,165,250,0.12); }
+  .nav-item.active .nav-label { font-weight: 700; }
+  .nav-item.active::after {
+    content: ''; display: block; width: 4px; height: 4px; border-radius: 50%;
+    background: var(--accent); position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
+  }
+  .nav-item:hover { color: var(--accent); }
+  .nav-icon { font-size: 24px; line-height: 1; }
+  .nav-label { font-size: 10px; font-weight: 500; line-height: 1; }
+
+  /* ---- CARDS ---- */
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px; margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card-sm { padding: 14px; }
+  .card-accent { border-left: 3px solid var(--accent); }
+  .card-green { border-left: 3px solid var(--accent3); }
+  .card-amber { border-left: 3px solid var(--accent4); }
+  .card-red { border-left: 3px solid var(--accent5); }
+
+  /* ---- HERO ---- */
+  .hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1e293b 50%, #064e3b 100%);
+    border-radius: var(--radius); padding: 32px 24px; margin-bottom: 20px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -40px; right: -40px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(59,130,246,0.15); pointer-events: none;
+  }
+  .hero::after {
+    content: ''; position: absolute; bottom: -60px; left: 20px;
+    width: 150px; height: 150px; border-radius: 50%;
+    background: rgba(16,185,129,0.1); pointer-events: none;
+  }
+  .hero-tag { font-size: 11px; font-weight: 600; color: var(--accent3); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+  .hero h1 { font-size: clamp(22px, 5vw, 32px); font-weight: 700; color: #fff; margin-bottom: 10px; line-height: 1.2; }
+  .hero p { color: rgba(255,255,255,0.88); font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
+  .hero-stats { display: flex; gap: 16px; flex-wrap: wrap; }
+  .hero-stat { background: rgba(255,255,255,0.1); border-radius: 10px; padding: 10px 16px; }
+  .hero-stat-val { font-size: 20px; font-weight: 700; color: #fff; font-family: 'Space Grotesk', sans-serif; }
+  .hero-stat-label { font-size: 11px; color: rgba(255,255,255,0.8); }
+
+  /* ---- PROGRESS ---- */
+  .progress-wrap { margin-bottom: 16px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--text2); margin-bottom: 8px; }
+  .progress-bar { height: 8px; background: var(--bg3); border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent3)); transition: width 0.6s ease; }
+
+  /* ---- MODULE CARDS ---- */
+  .module-grid { display: grid; gap: 12px; }
+  .module-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px 18px;
+    display: flex; align-items: center; gap: 14px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .module-card:hover { border-color: var(--accent); transform: translateX(4px); }
+  .module-card.done { border-color: var(--accent3); }
+  .module-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .module-info { flex: 1; min-width: 0; }
+  .module-title { font-weight: 600; font-size: 14px; color: var(--text); margin-bottom: 3px; }
+  .module-meta { font-size: 12px; color: var(--text2); }
+  .module-status { font-size: 18px; }
+
+  /* ---- SECTION HEADERS ---- */
+  .section-header { margin-bottom: 16px; }
+  .section-header h2 { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .section-header p { font-size: 13px; color: var(--text2); }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+  .badge-blue { background: rgba(96,165,250,0.18); color: var(--accent); }
+  .badge-green { background: rgba(52,211,153,0.18); color: var(--accent3); }
+  .badge-amber { background: rgba(251,191,36,0.18); color: var(--accent4); }
+
+  /* ---- TABS ---- */
+  .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 16px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex-shrink: 0; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s; border: 1px solid var(--border); background: var(--card); color: var(--text2); }
+  .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* ---- CHECKLIST ---- */
+  .checklist { list-style: none; }
+  .checklist li { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; cursor: pointer; }
+  .checklist li:last-child { border-bottom: none; }
+  .check-box { width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+  .checklist li.checked .check-box { background: var(--accent3); border-color: var(--accent3); }
+  .checklist li.checked .check-box::after { content: '✓'; color: #fff; font-size: 12px; font-weight: 700; }
+  .checklist li.checked span { color: var(--text3); text-decoration: line-through; }
+
+  /* ---- SALES FUNNEL ---- */
+  .funnel { display: flex; flex-direction: column; gap: 4px; margin: 16px 0; }
+  .funnel-stage { border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 500; color: #fff; }
+  .funnel-bar { text-align: right; font-size: 12px; opacity: 0.8; }
+
+  /* ---- ICP BUILDER ---- */
+  .form-group { margin-bottom: 14px; }
+  .form-label { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 6px; display: block; }
+  .form-input, .form-select, .form-textarea {
+    width: 100%; background: var(--bg2); border: 1.5px solid var(--border);
+    color: var(--text); border-radius: var(--radius-sm); padding: 10px 14px;
+    font-size: 14px; font-family: 'DM Sans', sans-serif; transition: border-color 0.2s, box-shadow 0.2s; outline: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(96,165,250,0.18); }
+  .form-textarea { min-height: 80px; resize: vertical; }
+  select option { background: var(--bg2); }
+
+  /* ---- BUTTONS ---- */
+  .btn {
+    padding: 10px 20px; border-radius: var(--radius-sm); font-size: 14px;
+    font-weight: 600; cursor: pointer; border: none; transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #2563eb; transform: translateY(-1px); }
+  .btn-success { background: var(--accent3); color: #fff; }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-sm { padding: 6px 14px; font-size: 12px; }
+  .btn-full { width: 100%; }
+
+  /* ---- PIPELINE ---- */
+  .pipeline-wrap {
+    position: relative;
+  }
+  .pipeline-wrap::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 8px;
+    width: 48px;
+    background: linear-gradient(to right, transparent, var(--card));
+    pointer-events: none;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    z-index: 2;
+  }
+  .pipeline {
+    display: flex; overflow-x: auto; gap: 10px; padding-bottom: 8px;
+    scrollbar-width: none; -ms-overflow-style: none;
+  }
+  .pipeline::-webkit-scrollbar { display: none; }
+  .pipeline-scroll-hint {
+    text-align: center; font-size: 11px; color: var(--text3);
+    margin-top: 6px; letter-spacing: 0.5px;
+  }
+  .pipeline-col { min-width: 160px; background: var(--bg2); border-radius: var(--radius); padding: 12px; flex-shrink: 0; }
+  .pipeline-col-title { font-size: 12px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+  .pipeline-card { background: var(--card); border-radius: 8px; padding: 10px; margin-bottom: 8px; border: 1px solid var(--border); font-size: 12px; }
+  .pipeline-card-name { font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .pipeline-card-meta { color: var(--text3); }
+  .pipeline-count { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; background: var(--accent); color: #fff; border-radius: 50%; font-size: 11px; font-weight: 700; margin-left: 6px; }
+
+  /* ---- TABLES ---- */
+  .table-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: var(--bg2); color: var(--text2); font-weight: 600; padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text); }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--bg2); }
+
+  /* ---- CALCULATOR ---- */
+  .calc-row { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+  .calc-result { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-radius: var(--radius-sm); padding: 16px; text-align: center; margin-top: 8px; }
+  .calc-result-val { font-size: 32px; font-weight: 700; color: #fff; font-family: 'Space Grotesk', sans-serif; }
+  .calc-result-label { font-size: 12px; color: rgba(255,255,255,0.9); margin-top: 4px; }
+
+  /* ---- TEMPLATES ---- */
+  .template-box { background: var(--bg2); border-radius: var(--radius-sm); padding: 16px; font-size: 13px; line-height: 1.7; color: var(--text); border-left: 3px solid var(--accent); margin: 10px 0; white-space: pre-wrap; }
+
+  /* ---- KPI CARDS ---- */
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; }
+  .kpi-val { font-size: 24px; font-weight: 700; font-family: 'Space Grotesk', sans-serif; }
+  .kpi-label { font-size: 11px; color: var(--text2); margin-top: 3px; }
+  .kpi-trend { font-size: 11px; margin-top: 6px; }
+  .up { color: var(--accent3); }
+  .down { color: var(--accent5); }
+
+  /* ---- INFO ROWS ---- */
+  .info-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .info-row:last-child { border-bottom: none; }
+  .info-key { color: var(--text2); }
+  .info-val { font-weight: 600; color: var(--text); }
+
+  /* ---- OUTREACH BUILDER ---- */
+  .msg-output { background: var(--bg2); border-radius: var(--radius-sm); padding: 16px; font-size: 13px; line-height: 1.8; color: var(--text); min-height: 120px; border: 1px solid var(--border); margin-top: 10px; }
+
+  /* ---- SCENARIO CARDS ---- */
+  .scenario { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 10px; }
+  .scenario-q { font-weight: 600; font-size: 14px; color: var(--accent4); margin-bottom: 8px; }
+  .scenario-toggle { font-size: 11px; color: var(--accent); cursor: pointer; margin-top: 10px; font-weight: 500; }
+
+  /* ---- CHART BARS ---- */
+  .bar-chart { display: flex; flex-direction: column; gap: 8px; }
+  .bar-row { display: flex; align-items: center; gap: 10px; }
+  .bar-label { font-size: 12px; color: var(--text2); width: 90px; flex-shrink: 0; text-align: right; }
+  .bar-track { flex: 1; height: 24px; background: var(--bg3); border-radius: 6px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 6px; display: flex; align-items: center; padding-left: 8px; font-size: 11px; color: #fff; font-weight: 600; transition: width 1s ease; }
+  .bar-val { font-size: 12px; color: var(--text2); width: 40px; }
+
+  /* ---- ROADMAP ---- */
+  .roadmap { position: relative; padding-left: 24px; }
+  .roadmap::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: var(--bg3); }
+  .roadmap-item { position: relative; margin-bottom: 20px; }
+  .roadmap-dot { position: absolute; left: -20px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); box-shadow: 0 0 0 2px var(--accent); }
+  .roadmap-dot.done { background: var(--accent3); box-shadow: 0 0 0 2px var(--accent3); }
+  .roadmap-dot.future { background: var(--bg3); box-shadow: 0 0 0 2px var(--bg3); }
+  .roadmap-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .roadmap-desc { font-size: 12px; color: var(--text2); line-height: 1.5; }
+
+  /* ---- RESPONSIVE ---- */
+  @media (min-width: 600px) {
+    .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    .hero-stats { gap: 20px; }
+  }
+
+  /* ---- AB TEST ---- */
+  .ab-row { display: flex; gap: 10px; margin-bottom: 10px; }
+  .ab-card { flex: 1; background: var(--bg2); border-radius: var(--radius-sm); padding: 12px; border: 1px solid var(--border); text-align: center; }
+  .ab-card.winner { border-color: var(--accent3); }
+  .ab-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; color: var(--text2); }
+  .ab-pct { font-size: 28px; font-weight: 700; font-family: 'Space Grotesk', sans-serif; }
+
+  /* ---- SCROLLBAR ---- */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 99px; }
+
+  /* Install Banner */
+  .install-banner { background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #fff; padding: 12px 16px; font-size: 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .install-banner button { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; }
+
+  /* ---- MICRO-INTERACTIONS ---- */
+
+  /* Button press / active state */
+  .btn:active { transform: scale(0.96) translateY(1px) !important; box-shadow: none !important; }
+  .btn-primary:hover { background: #1d4ed8; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(96,165,250,0.35); }
+  .btn-success:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(52,211,153,0.35); }
+  .btn-outline:active { background: rgba(96,165,250,0.08); }
+
+  /* Nav item tap bounce */
+  .nav-item { transition: color 0.15s, background 0.15s, transform 0.12s; }
+  .nav-item:active { transform: scale(0.88); }
+  .nav-item.active .nav-icon { animation: navPop 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+  @keyframes navPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.35); }
+    100% { transform: scale(1); }
+  }
+
+  /* Checklist tick pop */
+  @keyframes checkPop {
+    0% { transform: scale(0.5); opacity: 0; }
+    70% { transform: scale(1.25); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .checklist li.checked .check-box { animation: checkPop 0.28s cubic-bezier(0.34,1.56,0.64,1); }
+  .checklist li { transition: background 0.15s; border-radius: 8px; padding: 10px 6px; }
+  .checklist li:hover { background: rgba(96,165,250,0.06); }
+  .checklist li.checked { background: rgba(52,211,153,0.06); }
+
+  /* Tab switch fade */
+  .tab-content { animation: tabFade 0.22s ease; }
+  @keyframes tabFade {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .tab { transition: all 0.18s; }
+  .tab:active { transform: scale(0.94); }
+  .tab.active { box-shadow: 0 2px 12px rgba(96,165,250,0.3); }
+
+  /* Module card hover lift */
+  .module-card { transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s; }
+  .module-card:hover { border-color: var(--accent); transform: translateY(-2px) translateX(2px); box-shadow: 0 8px 24px rgba(96,165,250,0.18); }
+  .module-card:active { transform: scale(0.98); }
+
+  /* Card subtle hover */
+  .card { transition: box-shadow 0.2s; }
+  .card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.35); }
+
+  /* Scenario smooth expand — clean implementation */
+  .scenario-a {
+    font-size: 13px; color: var(--text2); line-height: 1.6;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition: max-height 0.38s cubic-bezier(0.4,0,0.2,1),
+                opacity 0.28s ease,
+                visibility 0s linear 0.38s,
+                margin-top 0.28s ease;
+    margin-top: 0;
+  }
+  .scenario.open .scenario-a {
+    max-height: 400px;
+    opacity: 1;
+    visibility: visible;
+    margin-top: 10px;
+    transition: max-height 0.38s cubic-bezier(0.4,0,0.2,1),
+                opacity 0.28s ease,
+                visibility 0s linear 0s,
+                margin-top 0.28s ease;
+  }
+  .scenario { cursor: pointer; transition: border-color 0.2s, background 0.2s, box-shadow 0.2s; }
+  .scenario:hover { border-color: var(--accent); background: rgba(96,165,250,0.04); box-shadow: 0 2px 12px rgba(96,165,250,0.1); }
+  .scenario.open { border-color: var(--accent4); background: rgba(251,191,36,0.04); }
+
+  /* Bar chart entrance animation — staggered per row */
+  @keyframes barSlide {
+    from { width: 0 !important; opacity: 0.4; }
+    to { opacity: 1; }
+  }
+  .bar-fill {
+    animation: barSlide 0.9s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .bar-row:nth-child(1) .bar-fill { animation-delay: 0.05s; }
+  .bar-row:nth-child(2) .bar-fill { animation-delay: 0.18s; }
+  .bar-row:nth-child(3) .bar-fill { animation-delay: 0.31s; }
+  .bar-row:nth-child(4) .bar-fill { animation-delay: 0.44s; }
+  .bar-row:nth-child(5) .bar-fill { animation-delay: 0.57s; }
+  .bar-row:nth-child(6) .bar-fill { animation-delay: 0.70s; }
+
+  /* Progress bar pulse on completion */
+  @keyframes progressPulse {
+    0%,100% { box-shadow: none; }
+    50% { box-shadow: 0 0 12px rgba(52,211,153,0.6); }
+  }
+  .progress-fill.complete { animation: progressPulse 1.5s ease 0.6s 2; }
+
+  /* Toast — better personality */
+  .toast {
+    position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--accent3); color: #fff; padding: 10px 22px; border-radius: 20px;
+    font-size: 13px; font-weight: 600; opacity: 0;
+    transition: opacity 0.25s, transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    z-index: 200; white-space: nowrap;
+    box-shadow: 0 4px 20px rgba(52,211,153,0.45);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1.03); }
+
+  /* Input focus ring animate */
+  .form-input, .form-select, .form-textarea { transition: border-color 0.18s, box-shadow 0.18s; }
+
+  /* ---- MODULE COLOUR IDENTITY ---- */
+  /* Each module has a unique hue applied to its header accent bar and badge */
+  #page-m1 .section-header h2 { border-left: 4px solid #60a5fa; padding-left: 10px; }
+  #page-m1 .section-header .badge { background: rgba(96,165,250,0.18); color: #60a5fa; }
+
+  #page-m2 .section-header h2 { border-left: 4px solid #34d399; padding-left: 10px; }
+  #page-m2 .section-header .badge { background: rgba(52,211,153,0.18); color: #34d399; }
+
+  #page-m3 .section-header h2 { border-left: 4px solid #818cf8; padding-left: 10px; }
+  #page-m3 .section-header .badge { background: rgba(129,140,248,0.18); color: #818cf8; }
+
+  #page-m4 .section-header h2 { border-left: 4px solid #f87171; padding-left: 10px; }
+  #page-m4 .section-header .badge { background: rgba(248,113,113,0.18); color: #f87171; }
+
+  #page-m5 .section-header h2 { border-left: 4px solid #fbbf24; padding-left: 10px; }
+  #page-m5 .section-header .badge { background: rgba(251,191,36,0.18); color: #fbbf24; }
+
+  #page-m6 .section-header h2 { border-left: 4px solid #34d399; padding-left: 10px; }
+  #page-m6 .section-header .badge { background: rgba(52,211,153,0.18); color: #34d399; }
+
+  #page-m7 .section-header h2 { border-left: 4px solid #fbbf24; padding-left: 10px; }
+  #page-m7 .section-header .badge { background: rgba(251,191,36,0.18); color: #fbbf24; }
+
+  /* Module icon backgrounds in home module list — colour coded */
+  .module-card[data-mod="1"] .module-icon { background: rgba(96,165,250,0.15); }
+  .module-card[data-mod="2"] .module-icon { background: rgba(52,211,153,0.15); }
+  .module-card[data-mod="3"] .module-icon { background: rgba(129,140,248,0.15); }
+  .module-card[data-mod="4"] .module-icon { background: rgba(248,113,113,0.15); }
+  .module-card[data-mod="5"] .module-icon { background: rgba(251,191,36,0.15); }
+  .module-card[data-mod="6"] .module-icon { background: rgba(52,211,153,0.15); }
+  .module-card[data-mod="7"] .module-icon { background: rgba(251,191,36,0.15); }
+
+  /* Module card done state — colour coded left border */
+  .module-card[data-mod="1"].done { border-left: 3px solid #60a5fa; }
+  .module-card[data-mod="2"].done { border-left: 3px solid #34d399; }
+  .module-card[data-mod="3"].done { border-left: 3px solid #818cf8; }
+  .module-card[data-mod="4"].done { border-left: 3px solid #f87171; }
+  .module-card[data-mod="5"].done { border-left: 3px solid #fbbf24; }
+  .module-card[data-mod="6"].done { border-left: 3px solid #34d399; }
+  .module-card[data-mod="7"].done { border-left: 3px solid #fbbf24; }
+
+  /* Module number badge colour chips in section headers */
+  .mod-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+  }
+
+  /* ---- CRM EMPTY STATE ---- */
+  .crm-empty {
+    text-align: center; padding: 28px 16px; color: var(--text3);
+    font-size: 13px; border-top: 1px solid var(--border);
+  }
+  .crm-empty-icon { font-size: 32px; margin-bottom: 8px; opacity: 0.5; }
+  .crm-empty-title { font-weight: 600; color: var(--text2); margin-bottom: 4px; font-size: 14px; }
+
+  /* Progress badge live update pulse */
+  @keyframes badgePop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.25); }
+    100% { transform: scale(1); }
+  }
+  .progress-badge { transition: background 0.4s; }
+  .progress-badge.pop { animation: badgePop 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+  .progress-badge.complete { background: linear-gradient(90deg, var(--accent3), var(--accent)); }
+  @keyframes numFlash {
+    0% { opacity: 0.3; transform: scale(0.92); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  .num-update { animation: numFlash 0.22s ease; }
+
+  /* ---- DAILY ACTIONS WIDGET ---- */
+  .daily-widget { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .daily-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .daily-title { font-size: 15px; font-weight: 700; font-family: 'Space Grotesk', sans-serif; }
+  .daily-date { font-size: 11px; color: var(--text3); font-weight: 500; }
+  .daily-reset { font-size: 10px; color: var(--accent); cursor: pointer; padding: 3px 8px; border-radius: 8px; border: 1px solid var(--accent); background: transparent; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+  .daily-reset:hover { background: var(--accent); color: #fff; }
+  .daily-item { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.15s; border-radius: 6px; }
+  .daily-item:last-child { border-bottom: none; }
+  .daily-item:hover { background: rgba(96,165,250,0.05); }
+  .daily-item.done .daily-check { background: var(--accent3); border-color: var(--accent3); }
+  .daily-item.done .daily-check::after { content: '✓'; color: #fff; font-size: 11px; font-weight: 700; }
+  .daily-item.done .daily-text { color: var(--text3); text-decoration: line-through; }
+  .daily-check { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+  .daily-text { font-size: 13px; color: var(--text); flex: 1; }
+  .daily-streak { text-align: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text3); }
+  .daily-streak strong { color: var(--accent4); font-size: 15px; }
+  @keyframes dailyCheck {
+    0% { transform: scale(0.5) rotate(-10deg); opacity: 0; }
+    65% { transform: scale(1.2) rotate(5deg); }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+  .daily-item.done .daily-check { animation: dailyCheck 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+
+  /* ---- GLOSSARY ---- */
+  .glossary-btn {
+    position: fixed; bottom: calc(var(--nav-h) + 12px); right: 14px; z-index: 150;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--accent2); color: #fff; border: none; cursor: pointer;
+    font-size: 18px; font-weight: 700; box-shadow: 0 4px 16px rgba(129,140,248,0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .glossary-btn:hover { transform: scale(1.1); box-shadow: 0 6px 24px rgba(129,140,248,0.6); }
+  .glossary-btn:active { transform: scale(0.92); }
+  .glossary-panel {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 300;
+    background: var(--bg2); border-top: 2px solid var(--accent2);
+    border-radius: 24px 24px 0 0;
+    max-height: 70vh; overflow-y: auto;
+    transform: translateY(100%);
+    transition: transform 0.38s cubic-bezier(0.4,0,0.2,1);
+    padding: 0 0 calc(var(--nav-h) + 16px) 0;
+  }
+  .glossary-panel.open { transform: translateY(0); }
+  .glossary-panel-header {
+    position: sticky; top: 0; background: var(--bg2); padding: 16px 20px 12px;
+    border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;
+    z-index: 1;
+  }
+  .glossary-panel-title { font-size: 16px; font-weight: 700; font-family: 'Space Grotesk', sans-serif; color: var(--accent2); }
+  .glossary-close { background: var(--bg3); border: none; color: var(--text); cursor: pointer; border-radius: 8px; padding: 6px 10px; font-size: 14px; transition: all 0.15s; }
+  .glossary-close:hover { background: var(--accent5); color: #fff; }
+  .glossary-search { padding: 12px 20px; }
+  .glossary-search input { width: 100%; background: var(--bg); border: 1.5px solid var(--border); color: var(--text); border-radius: 10px; padding: 9px 14px; font-size: 13px; font-family: 'DM Sans', sans-serif; outline: none; transition: border-color 0.18s; }
+  .glossary-search input:focus { border-color: var(--accent2); }
+  .glossary-list { padding: 4px 20px 8px; }
+  .glossary-term { padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .glossary-term:last-child { border-bottom: none; }
+  .glossary-word { font-size: 13px; font-weight: 700; color: var(--accent2); margin-bottom: 3px; }
+  .glossary-def { font-size: 13px; color: var(--text2); line-height: 1.55; }
+  .glossary-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 299; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .glossary-overlay.show { opacity: 1; pointer-events: all; }
+
+  /* ---- COMPLETION CELEBRATION ---- */
+  .celebration {
+    position: fixed; inset: 0; z-index: 500;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #064e3b 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.5s ease;
+    padding: 32px 24px; text-align: center;
+  }
+  .celebration.show { opacity: 1; pointer-events: all; }
+  @keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+  @keyframes celebTrophy {
+    0% { transform: scale(0) rotate(-20deg); }
+    60% { transform: scale(1.2) rotate(5deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  @keyframes celebFadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .celeb-trophy { font-size: 72px; margin-bottom: 20px; animation: celebTrophy 0.7s cubic-bezier(0.34,1.56,0.64,1) 0.3s both; }
+  .celeb-title { font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: #fff; margin-bottom: 10px; animation: celebFadeUp 0.5s ease 0.7s both; }
+  .celeb-sub { font-size: 15px; color: rgba(255,255,255,0.8); line-height: 1.6; margin-bottom: 28px; animation: celebFadeUp 0.5s ease 0.9s both; }
+  .celeb-stats { display: flex; gap: 16px; margin-bottom: 32px; animation: celebFadeUp 0.5s ease 1.1s both; }
+  .celeb-stat { background: rgba(255,255,255,0.12); border-radius: 12px; padding: 12px 20px; }
+  .celeb-stat-val { font-size: 22px; font-weight: 700; color: #fff; font-family: 'Space Grotesk', sans-serif; }
+  .celeb-stat-label { font-size: 11px; color: rgba(255,255,255,0.7); margin-top: 2px; }
+  .celeb-close { animation: celebFadeUp 0.5s ease 1.3s both; }
+  .confetti-piece {
+    position: absolute; width: 8px; height: 8px; border-radius: 2px;
+    animation: confettiFall linear forwards;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-logo">LeadGen<span>Pro</span></div>
+  <div class="topbar-actions">
+    <span class="progress-badge" id="globalPct">0% Done</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+  </div>
+</div>
+
+<div id="installBanner" class="install-banner" style="position:fixed;top:56px;left:0;right:0;z-index:99;display:none;">
+  📱 Install this app for offline access
+  <button onclick="installPWA()">Install</button>
+</div>
+
+<main class="main">
+
+<!-- ===== HOME PAGE ===== -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-tag">🇬🇧 UK B2B Sales Academy · Remote India</div>
+    <h1>Become a B2B Sales Lead Generator Expert</h1>
+    <p>Your complete structured learning path to support a UK Sales & Growth Hub from India. Practical, action-based, and income-focused.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-val">7</div><div class="hero-stat-label">Core Modules</div></div>
+      <div class="hero-stat"><div class="hero-stat-val">£28–45k</div><div class="hero-stat-label">Earning Potential</div></div>
+      <div class="hero-stat"><div class="hero-stat-val">GMT</div><div class="hero-stat-label">Work Schedule</div></div>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Overall Progress</span><span id="totalProgress">0 / 7 modules</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="totalBar" style="width:0%"></div></div>
+  </div>
+
+  <div class="section-header">
+    <span class="badge badge-blue">🚀 Learning Path</span>
+    <h2>Your Modules</h2>
+    <p>Complete each module in order. Tap to begin.</p>
+  </div>
+
+  <div class="daily-widget" id="dailyWidget">
+    <div class="daily-header">
+      <div>
+        <div class="daily-title">⚡ Today's Daily Actions</div>
+        <div class="daily-date" id="dailyDate"></div>
+      </div>
+      <button class="daily-reset" onclick="resetDaily()">↺ Reset</button>
+    </div>
+    <div id="dailyList">
+      <div class="daily-item" onclick="toggleDaily(this,0)"><div class="daily-check"></div><span class="daily-text">Send 5 LinkedIn connection requests to UK procurement contacts</span></div>
+      <div class="daily-item" onclick="toggleDaily(this,1)"><div class="daily-check"></div><span class="daily-text">Follow up on 3 unanswered messages from earlier this week</span></div>
+      <div class="daily-item" onclick="toggleDaily(this,2)"><div class="daily-check"></div><span class="daily-text">Research 2 new target companies using ICP criteria</span></div>
+      <div class="daily-item" onclick="toggleDaily(this,3)"><div class="daily-check"></div><span class="daily-text">Log all new prospects and updates into CRM</span></div>
+      <div class="daily-item" onclick="toggleDaily(this,4)"><div class="daily-check"></div><span class="daily-text">Review one module section or practice one outreach template</span></div>
+    </div>
+    <div class="daily-streak" id="dailyStreak">🔥 Streak: <strong id="streakCount">0</strong> days</div>
+  </div>
+
+  <div class="module-grid" id="moduleList"></div>
+
+  <div class="card card-accent" style="margin-top:8px;">
+    <h3 style="font-size:15px;margin-bottom:12px;">💼 Role Overview</h3>
+    <div class="info-row"><span class="info-key">Position</span><span class="info-val">B2B Sales Lead Generator</span></div>
+    <div class="info-row"><span class="info-key">Base Pay</span><span class="info-val">Hourly + Commission</span></div>
+    <div class="info-row"><span class="info-key">Location</span><span class="info-val">Remote · India (GMT hours)</span></div>
+    <div class="info-row"><span class="info-key">Industry</span><span class="info-val">Procurement Transformation</span></div>
+    <div class="info-row"><span class="info-key">Target</span><span class="info-val">UK SMEs (1–250 employees)</span></div>
+    <div class="info-row"><span class="info-key">Skills Needed</span><span class="info-val">LinkedIn · CRM · Outreach</span></div>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:15px;margin-bottom:12px;">🇬🇧 vs 🇮🇳 Work Culture Tips</h3>
+    <div class="info-row"><span class="info-key">Communication</span><span class="info-val">Direct, concise emails</span></div>
+    <div class="info-row"><span class="info-key">Punctuality</span><span class="info-val">GMT schedule strictly</span></div>
+    <div class="info-row"><span class="info-key">Tone</span><span class="info-val">Professional but warm</span></div>
+    <div class="info-row"><span class="info-key">Follow-up</span><span class="info-val">Once per week max</span></div>
+    <div class="info-row"><span class="info-key">LinkedIn</span><span class="info-val">High usage by UK buyers</span></div>
+  </div>
+</div>
+
+<!-- ===== MODULE 1: B2B FUNDAMENTALS ===== -->
+<div class="page" id="page-m1">
+  <div class="section-header">
+    <div class="mod-chip" style="background:rgba(96,165,250,0.15);color:#60a5fa;">⬡ Module 1 · B2B Fundamentals</div>
+    <h2>B2B Fundamentals</h2>
+    <p>Master the basics of business-to-business sales before anything else.</p>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab(this,'m1')">Basics</div>
+    <div class="tab" onclick="switchTab(this,'m1')">Sales Funnel</div>
+    <div class="tab" onclick="switchTab(this,'m1')">ICP Builder</div>
+  </div>
+
+  <div class="tab-content" id="m1-tab0">
+    <div class="card">
+      <h3 style="font-size:15px;margin-bottom:12px;">🏢 B2B vs B2C</h3>
+      <div class="bar-chart">
+        <div class="bar-row"><div class="bar-label">B2B Cycle</div><div class="bar-track"><div class="bar-fill" style="width:85%;background:linear-gradient(90deg,#3b82f6,#6366f1)">3–6 months</div></div></div>
+        <div class="bar-row"><div class="bar-label">B2C Cycle</div><div class="bar-track"><div class="bar-fill" style="width:20%;background:linear-gradient(90deg,#10b981,#059669)">Minutes</div></div></div>
+        <div class="bar-row"><div class="bar-label">B2B Value</div><div class="bar-track"><div class="bar-fill" style="width:90%;background:linear-gradient(90deg,#f59e0b,#d97706)">£10k–500k+</div></div></div>
+        <div class="bar-row"><div class="bar-label">Stakeholders</div><div class="bar-track"><div class="bar-fill" style="width:70%;background:linear-gradient(90deg,#ef4444,#dc2626)">3–8 people</div></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:15px;margin-bottom:12px;">Key B2B Concepts</h3>
+      <ul class="checklist" id="m1-checklist">
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Decision-making involves multiple stakeholders (economic buyer, user, champion)</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Relationships & trust matter more than price alone</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span>ROI, efficiency, and risk reduction are primary buying motivators</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span>UK procurement teams operate within budget cycles (April–March fiscal year)</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Lead generation feeds the top of the sales funnel — your primary job</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Quality leads beat quantity every time — focus on fit, not just volume</span></li>
+      </ul>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="markModuleDone(1)">✅ Mark Module 1 Complete</button>
+  </div>
+
+  <div class="tab-content" id="m1-tab1" style="display:none;">
+    <div class="card">
+      <h3 style="font-size:15px;margin-bottom:14px;">📊 B2B Sales Funnel</h3>
+      <div class="funnel">
+        <div class="funnel-stage" style="background:#1e3a8a;"><span>🎯 Awareness (1000 contacts)</span><div class="funnel-bar">100%</div></div>
+        <div class="funnel-stage" style="background:#1e40af;width:90%;margin:0 auto;"><span>🔍 Research (300)</span><div class="funnel-bar">30%</div></div>
+        <div class="funnel-stage" style="background:#2563eb;width:75%;margin:0 auto;"><span>📋 Consideration (100)</span><div class="funnel-bar">10%</div></div>
+        <div class="funnel-stage" style="background:#3b82f6;width:55%;margin:0 auto;"><span>📞 Intent (30)</span><div class="funnel-bar">3%</div></div>
+        <div class="funnel-stage" style="background:#60a5fa;width:35%;margin:0 auto;"><span>🤝 Meeting (10)</span><div class="funnel-bar">1%</div></div>
+        <div class="funnel-stage" style="background:#10b981;width:18%;margin:0 auto;justify-content:center;"><span>✅ Closed (3)</span></div>
+      </div>
+      <p style="font-size:12px;color:var(--text2);margin-top:12px;">Your role: Fill the TOP of this funnel with qualified prospects.</p>
+    </div>
+  </div>
+
+  <div class="tab-content" id="m1-tab2" style="display:none;">
+    <div class="card">
+      <h3 style="font-size:15px;margin-bottom:14px;">🎯 ICP Builder — Ideal Customer Profile</h3>
+      <div class="form-group">
+        <label class="form-label">Company Size</label>
+        <select class="form-select" id="icp-size">
+          <option value="micro">Micro (1–9 employees)</option>
+          <option value="small" selected>Small (10–49 employees)</option>
+          <option value="medium">Medium (50–249 employees)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Industry (UK)</label>
+        <select class="form-select" id="icp-industry">
+          <option>Manufacturing & Engineering</option>
+          <option>Professional Services</option>
+          <option>Retail & Wholesale</option>
+          <option>Construction</option>
+          <option>Healthcare & Life Sciences</option>
+          <option>Technology & IT</option>
+          <option>Logistics & Supply Chain</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Decision Maker Title</label>
+        <select class="form-select" id="icp-title">
+          <option>Finance Director / CFO</option>
+          <option>Procurement Manager</option>
+          <option>Operations Director</option>
+          <option>Managing Director / CEO</option>
+          <option>Head of Supply Chain</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Key Pain Points</label>
+        <select class="form-select" id="icp-pain">
+          <option>Too many suppliers to manage</option>
+          <option>Overspending on purchases</option>
+          <option>Slow procurement processes</option>
+          <option>Lack of spend visibility</option>
+          <option>Poor supplier performance</option>
+        </select>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="generateICP()">🎯 Generate ICP Profile</button>
+      <div id="icp-output" style="margin-top:12px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODULE 2: UK MARKET ===== -->
+<div class="page" id="page-m2">
+  <div class="section-header">
+    <div class="mod-chip" style="background:rgba(52,211,153,0.15);color:#34d399;">⬡ Module 2 · UK Market</div>
+    <h2>UK Market & SME Understanding</h2>
+    <p>Know the landscape you're selling into.</p>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab(this,'m2')">UK SMEs</div>
+    <div class="tab" onclick="switchTab(this,'m2')">Procurement</div>
+    <div class="tab" onclick="switchTab(this,'m2')">Decision Makers</div>
+    <div class="tab" onclick="switchTab(this,'m2')">Calendar</div>
+  </div>
+
+  <div class="tab-content" id="m2-tab0">
+    <div class="card">
+      <h3 style="font-size:15px;margin-bottom:12px;">🇬🇧 UK SME Structure</h3>
+      <div class="bar-chart">
+        <div class="bar-row"><div class="bar-label">Micro (1–9)</div><div class="bar-track"><div class="bar-fill" style="width:96%;background:linear-gradient(90deg,#60a5fa,#818cf8)">96%</div></div></div>
+        <div class="bar-row"><div class="bar-label">Small (10–49)</div><div class="bar-track"><div class="bar-fill" style="width:35%;background:linear-gradient(90deg,#34d399,#059669)">3.5%</div></div></div>
+        <div class="bar-row"><div class="bar-label">Medium (50–249)</div><div class="bar-track"><div class="bar-fill" style="width:6%;background:linear-gradient(90deg,#fbbf24,#d97706)">0.6%</div></div></div>
+      </div>
+      <p style="font-size:12px;color:var(--text2);margin-top:10px;">🎯 Your sweet spot: Small (10–49) and Medium (50–249) — they have budgets but no dedicated procurement team.</p>
+    </div>
+    <div class="card card-green">
+      <h3 style="font-size:15px;margin-bottom:10px;">📊 Key Numbers</h3>
+      <div class="info-row"><span class="info-key">Total UK SMEs</span><span class="info-val">5.5 million+</span></div>
+      <div class="info-row"><span class="info-key">GDP Contribution</span><span class="info-val">52% of UK private sector</span></div>
+      <div class="info-row"><span class="info-key">Employment</span><span class="info-val">16.3 million people</span></div>
+      <div class="info-row"><span class="info-key">Your target pool</span><span class="info-val">~230,000 SMEs (10–249)</span></div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="m2-tab1" style="display:none;">
+    <div class="card card-accent">
+      <h3 style="font-size:15px;margin-bottom:12px;">🔧 Procurement Challenges UK SMEs Face</h3>
+      <ul class="checklist">
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Multiple supplier relationships drain time and resource</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span>No visibility into total spend — "maverick spending" is common</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Manual PO processes slow things down</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Buying at retail prices instead of leveraging group purchasing</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span>No dedicated procurement resource — MD does it themselves</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="font-size:15px;margin-bottom:10px;">💡 Your Pitch Hook</h3>
+      <div class="template-box">Most SMEs we speak to manage 15–40 suppliers manually. Our clients consolidate that to 3–5 and save an average of £18,000 per year. Is that something you'd want to explore?</div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="m2-tab2" style="display:none;">
+    <div class="card">
+      <h3 style="font-size:15px;margin-bottom:12px;">👔 Decision-Maker Hierarchy</h3>
+      <div class="funnel">
+        <div class="funnel-stage" style="background:#7c3aed;">🏆 MD / CEO — Final Budget Authority</div>
+        <div class="funnel-stage" style="background:#2563eb;width:90%;margin:0 auto;">💰 Finance Director / CFO — Cost Control</div>
+        <div class="funnel-stage" style="background:#0891b2;width:78%;margin:0 auto;">⚙️ Operations / Procurement Manager</div>
+        <div class="funnel-stage" style="background:#059669;width:65%;margin:0 auto;">👤 End User / Department Head</div>
+      </div>
+      <p style="font-size:12px;color:var(--text2);margin-top:10px;">Target Operations/Procurement first. They champion upward. Always loop in Finance.</p>
+    </div>
+    <div class="card card-accent">
+      <h3 style="font-size:15px;margin-bottom:10px;">🎯 Who to Contact First</h3>
+      <div class="info-row"><span class="info-key">Best first contact</span><span class="info-val">Operations / Procurement Mgr</span></div>
+      <div class="info-row"><span class="info-key">Why</span><span class="info-val">Feels the pain daily</span></div>
+      <div class="info-row"><span class="info-key">Loop in next</span><span class="info-val">Finance Director</span></div>
+      <div class="info-row"><span class="info-key">Final sign-off</span><span class="info-val">MD / CEO</span></div>
+      <div class="info-row"><span class="info-key">LinkedIn title search</span><span class="info-val">"Operations Manager" OR "Procurement"</span></div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="m2-tab3" style="display:none;">
+    <div class="card card-green">
+      <h3 style="font-size:15px;margin-bottom:10px;">📅 UK Business Calendar</h3>
+      <div class="info-row"><span class="info-key">Fiscal Year End</span><span class="info-val">31 March</span></div>
+      <div class="info-row"><span class="info-key">Budget Planning</span><span class="info-val">Nov – Jan (best time to pitch)</span></div>
+      <div class="info-row"><span class="info-key">Slow Months</span><span class="info-val">Aug, Dec (holidays)</span></div>
+      <div class="info-row"><span class="info-key">Best Outreach Days</span><span class="info-val">Tue, Wed, Thu</span></div>
+      <div class="info-row"><span class="info-key">Best Outreach Time</span><span class="info-val">9am–11am GMT</span></div>
+      <div class="info-row"><span class="info-key">Your IST equivalent</span><span class="info-val">2:30pm–4:30pm IST</span></div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:15px;margin-bottom:10px;">🌍 GMT vs IST Working Overlap</h3>
+      <div class="bar-chart">
+        <div class="bar-row"><div class="bar-label">UK Morning</div><div class="bar-track"><div class="bar-fill" style="width:80%;background:linear-gradient(90deg,#60a5fa,#34d399)">9am–1pm GMT</div></div></div>
+        <div class="bar-row"><div class="bar-label">Your IST</div><div class="bar-track"><div class="bar-fill" style="width:80%;background:linear-gradient(90deg,#34d399,#818cf8)">2:30–6:30pm IST</div></div></div>
+        <div class="bar-row"><div class="bar-label">Overlap Zone</div><div class="bar-track"><div class="bar-fill" style="width:60%;background:linear-gradient(90deg,#fbbf24,#f87171)">Best 4hrs daily</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn btn-primary btn-full" onclick="markModuleDone(2)" style="margin-top:8px;">✅ Mark Module 2 Complete</button>
+</div>
+
+<!-- ===== MODULE 3: LINKEDIN ===== -->
+<div class="page" id="page-m3">
+  <div class="section-header">
+    <div class="mod-chip" style="background:rgba(129,140,248,0.15);color:#818cf8;">⬡ Module 3 · LinkedIn</div>
+    <h2>LinkedIn Lead Generation Mastery</h2>
+    <p>The #1 channel for UK B2B prospecting.</p>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab(this,'m3')">Profile</div>
+    <div class="tab" onclick="switchTab(this,'m3')">Search</div>
+    <div class="tab" onclick="switchTab(this,'m3')">Outreach</div>
+    <div class="tab" onclick="switchTab(this,'m3')">Builder</div>
+  </div>
+
+  <div class="tab-content" id="m3-tab0">
+    <div class="card">
+      <h3 style="font-size:15px;margin-bottom:12px;">✅ LinkedIn Profile Optimisation Checklist</h3>
+      <ul class="checklist">
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Professional headshot (clean background, smile, business attire)</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Custom banner with value proposition for UK market</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Headline: Role + outcome, e.g. "B2B Lead Generator | Helping UK SMEs Simplify Procurement"</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span>About section: 3 paragraphs — who you help, how, results</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span>500+ connections target (UK-focused)</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Open to work / Creator mode enabled</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Featured section with case studies or sample work</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Skills: Lead Generation, CRM, B2B Sales, Outreach, Prospecting</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span>LinkedIn URL customised (your name, no numbers)</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-content" id="m3-tab1" style="display:none;">
+    <div class="card">
+      <h3 style="font-size:15px;margin-bottom:12px;">🔍 Boolean Search Examples</h3>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:12px;">Use LinkedIn Search (free) or Sales Navigator with these queries:</p>
+      <div class="template-box">"Procurement Manager" OR "Operations Director" AND "UK" AND "manufacturing" NOT "recruitment"</div>
+      <div class="template-box">"Finance Director" OR "CFO" AND ("SME" OR "small business") AND "England" -"student"</div>
+      <div class="template-box">title:"Managing Director" AND ("10-50 employees" OR "small") AND location:"United Kingdom"</div>
+      <div class="template-box">"Head of Purchasing" OR "Procurement Lead" AND ("supply chain" OR "supplier") AND UK</div>
+    </div>
+    <div class="card card-accent">
+      <h3 style="font-size:15px;margin-bottom:10px;">🎯 Filtering Tips</h3>
+      <div class="info-row"><span class="info-key">2nd connections</span><span class="info-val">Highest response rate</span></div>
+      <div class="info-row"><span class="info-key">Company size</span><span class="info-val">11–200 employees</span></div>
+      <div class="info-row"><span class="info-key">Location</span><span class="info-val">UK specific cities first</span></div>
+      <div class="info-row"><span class="info-key">Industry</span><span class="info-val">Manufacturing, Professional Services</span></div>
+      <div class="info-row"><span class="info-key">Activity</span><span class="info-val">Posted in last 30 days</span></div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="m3-tab2" style="display:none;">
+    <div class="card">
+      <h3 style="font-size:15px;margin-bottom:12px;">📩 Outreach Message Templates</h3>
+      <div class="badge badge-blue" style="margin-bottom:8px;">Connection Request (300 chars max)</div>
+      <div class="template-box">Hi [First Name], I noticed your work in [industry] at [Company]. I help UK SMEs simplify procurement and reduce supplier overheads. Would love to connect and share some insights relevant to your space.</div>
+
+      <div class="badge badge-green" style="margin-bottom:8px;margin-top:14px;">First Message After Connect</div>
+      <div class="template-box">Hi [First Name],
+
+Thanks for connecting! I work with UK SMEs in [industry] to consolidate their supplier base and unlock smarter spending.
+
+Quick question — are you currently managing multiple supplier relationships? We've helped companies like yours reduce supplier costs by 15–30%.
+
+Worth a 15-minute chat this week?</div>
+
+      <div class="badge badge-amber" style="margin-bottom:8px;margin-top:14px;">Follow-Up (Day 5)</div>
+      <div class="template-box">Hi [First Name],
+
+Just following up on my last message. I know procurement transformation might not be top of mind right now — but with Q1 budgets around the corner, many of our UK clients are getting ahead of their supplier reviews.
+
+Happy to send a quick overview of how we work — no commitment needed. Let me know!</div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="m3-tab3" style="display:none;">
+    <div class="card">
+      <h3 style="font-size:15px;margin-bottom:14px;">🛠️ Interactive Message Builder</h3>
+      <div class="form-group"><label class="form-label">First Name</label><input class="form-input" id="mb-name" placeholder="e.g. Sarah" oninput="buildMessage()"></div>
+      <div class="form-group"><label class="form-label">Their Industry</label><input class="form-input" id="mb-industry" placeholder="e.g. manufacturing" oninput="buildMessage()"></div>
+      <div class="form-group"><label class="form-label">Their Company</label><input class="form-input" id="mb-company" placeholder="e.g. Apex Engineering Ltd" oninput="buildMessage()"></div>
+      <div class="form-group">
+        <label class="form-label">Message Type</label>
+        <select class="form-select" id="mb-type" onchange="buildMessage()">
+          <option value="connect">Connection Request</option>
+          <option value="first">First Message</option>
+          <option value="followup">Follow-Up</option>
+        </select>
+      </div>
+      <div class="msg-output" id="mb-output">Fill in the fields above to generate your personalised outreach message...</div>
+      <button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="copyMessage()">📋 Copy Message</button>
+    </div>
+  </div>
+
+  <button class="btn btn-primary btn-full" onclick="markModuleDone(3)" style="margin-top:8px;">✅ Mark Module 3 Complete</button>
+</div>
+
+<!-- ===== MODULE 4: CRM ===== -->
+<div class="page" id="page-m4">
+  <div class="section-header">
+    <div class="mod-chip" style="background:rgba(248,113,113,0.15);color:#f87171;">⬡ Module 4 · CRM</div>
+    <h2>CRM & Pipeline Management</h2>
+    <p>Track, score, and move leads through your pipeline.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:15px;margin-bottom:12px;">📊 Lead Scoring Logic</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Criteria</th><th>Signal</th><th>Score</th></tr></thead>
+        <tbody>
+          <tr><td>Company Size</td><td>10–249 employees</td><td>+20</td></tr>
+          <tr><td>Industry Fit</td><td>Target sectors</td><td>+25</td></tr>
+          <tr><td>Title Match</td><td>DM or influencer</td><td>+25</td></tr>
+          <tr><td>LinkedIn Active</td><td>Posted last 30 days</td><td>+10</td></tr>
+          <tr><td>Opened Email</td><td>Clicked link</td><td>+15</td></tr>
+          <tr><td>Replied</td><td>Any response</td><td>+30</td></tr>
+          <tr><td>Booked Meeting</td><td>Call confirmed</td><td>+50</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:var(--text2);margin-top:10px;">Score 60+ = Hot Lead. Score 30–59 = Warm. Below 30 = Cold/Nurture.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:15px;margin-bottom:12px;">🔄 Pipeline Stages</h3>
+    <div class="pipeline-wrap">
+      <div class="pipeline">
+        <div class="pipeline-col">
+          <div class="pipeline-col-title">Prospects<span class="pipeline-count">5</span></div>
+          <div class="pipeline-card"><div class="pipeline-card-name">Nexus Packaging</div><div class="pipeline-card-meta">Ops Director · Cold</div></div>
+          <div class="pipeline-card"><div class="pipeline-card-name">Brio Services Ltd</div><div class="pipeline-card-meta">Finance Dir · Cold</div></div>
+        </div>
+        <div class="pipeline-col">
+          <div class="pipeline-col-title">Contacted<span class="pipeline-count">4</span></div>
+          <div class="pipeline-card"><div class="pipeline-card-name">Summit Tools</div><div class="pipeline-card-meta">MD · Warm</div></div>
+          <div class="pipeline-card"><div class="pipeline-card-name">Keyline Group</div><div class="pipeline-card-meta">Procurement Mgr</div></div>
+        </div>
+        <div class="pipeline-col">
+          <div class="pipeline-col-title">Engaged<span class="pipeline-count">2</span></div>
+          <div class="pipeline-card" style="border-color:var(--accent4)"><div class="pipeline-card-name">Hartwell Mfg</div><div class="pipeline-card-meta">Replied · Hot</div></div>
+        </div>
+        <div class="pipeline-col">
+          <div class="pipeline-col-title">Meeting Booked<span class="pipeline-count">1</span></div>
+          <div class="pipeline-card" style="border-color:var(--accent3)"><div class="pipeline-card-name">Apex Solutions</div><div class="pipeline-card-meta">✅ 15 Jan 10am GMT</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="pipeline-scroll-hint">← swipe to see all stages →</div>
+  </div>
+
+  <div class="card card-green">
+    <h3 style="font-size:15px;margin-bottom:12px;">🤖 Automation Concepts</h3>
+    <ul class="checklist">
+      <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Use CRM sequences (HubSpot / Apollo) for drip outreach</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Set follow-up reminders at Day 3, Day 7, Day 14</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Use Zapier to push LinkedIn connection events to CRM</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Automate lead scoring based on email open events</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box"></div><span>Set up Calendly link for frictionless booking</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:15px;margin-bottom:12px;">🗃️ Mini CRM — Add a Lead</h3>
+    <div class="form-group"><input class="form-input" id="crm-name" placeholder="Contact Name"></div>
+    <div class="form-group"><input class="form-input" id="crm-company" placeholder="Company Name"></div>
+    <div class="form-group">
+      <select class="form-select" id="crm-stage">
+        <option>Prospect</option>
+        <option>Contacted</option>
+        <option>Engaged</option>
+        <option>Meeting Booked</option>
+        <option>Handed to Sales</option>
+      </select>
+    </div>
+    <button class="btn btn-success btn-full" onclick="addCRMLead()">+ Add Lead</button>
+    <div class="table-wrap" style="margin-top:12px;">
+      <table id="crm-table">
+        <thead><tr><th>Name</th><th>Company</th><th>Stage</th><th>Action</th></tr></thead>
+        <tbody id="crm-tbody">
+          <tr><td>Sarah Mitchell</td><td>Hartwell Mfg</td><td><span class="badge badge-amber">Engaged</span></td><td><button class="btn btn-sm btn-outline" onclick="removeCRMRow(this)">Remove</button></td></tr>
+          <tr><td>James Cooper</td><td>Apex Solutions</td><td><span class="badge badge-green">Meeting Booked</span></td><td><button class="btn btn-sm btn-outline" onclick="removeCRMRow(this)">Remove</button></td></tr>
+        </tbody>
+      </table>
+      <div class="crm-empty" id="crm-empty" style="display:none;">
+        <div class="crm-empty-icon">📭</div>
+        <div class="crm-empty-title">No leads yet</div>
+        Add your first prospect above to start tracking
+      </div>
+    </div>
+  </div>
+  <button class="btn btn-primary btn-full" onclick="markModuleDone(4)">✅ Mark Module 4 Complete</button>
+</div>
+
+<!-- ===== MODULE 5: OUTREACH LAB ===== -->
+<div class="page" id="page-m5">
+  <div class="section-header">
+    <div class="mod-chip" style="background:rgba(251,191,36,0.15);color:#fbbf24;">⬡ Module 5 · Outreach Lab</div>
+    <h2>Outreach Strategy Lab</h2>
+    <p>Test, measure, and optimise for maximum results.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:15px;margin-bottom:12px;">🧪 A/B Test Simulator</h3>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:14px;">Simulate two subject lines. Adjust open rates to see which wins.</p>
+    <div class="form-group"><label class="form-label">Version A Subject Line</label><input class="form-input" id="ab-a" value="Quick question about your suppliers, [Name]" oninput="runAB()"></div>
+    <div class="form-group"><label class="form-label">Version A Open Rate (%)</label><input class="form-input" type="number" id="ab-a-rate" value="32" min="0" max="100" oninput="runAB()"></div>
+    <div class="form-group"><label class="form-label">Version B Subject Line</label><input class="form-input" id="ab-b" value="Saving [Company] 20% on procurement — worth 15 mins?" oninput="runAB()"></div>
+    <div class="form-group"><label class="form-label">Version B Open Rate (%)</label><input class="form-input" type="number" id="ab-b-rate" value="47" min="0" max="100" oninput="runAB()"></div>
+    <div class="ab-row" id="ab-result">
+      <div class="ab-card" id="ab-card-a"><div class="ab-label">Version A</div><div class="ab-pct" id="ab-pct-a" style="color:var(--accent)">32%</div><div style="font-size:11px;color:var(--text2);margin-top:4px;" id="ab-name-a">Quick question...</div></div>
+      <div class="ab-card winner" id="ab-card-b"><div class="ab-label">⭐ Winner B</div><div class="ab-pct" id="ab-pct-b" style="color:var(--accent3)">47%</div><div style="font-size:11px;color:var(--text2);margin-top:4px;" id="ab-name-b">Saving [Company]...</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:15px;margin-bottom:12px;">📈 Conversion Rate Calculator</h3>
+    <div class="calc-row">
+      <div style="flex:1"><label class="form-label">Prospects Contacted</label><input class="form-input" type="number" id="cr-contacted" value="100" oninput="calcCR()"></div>
+      <div style="flex:1"><label class="form-label">Replies Received</label><input class="form-input" type="number" id="cr-replies" value="12" oninput="calcCR()"></div>
+    </div>
+    <div class="calc-row">
+      <div style="flex:1"><label class="form-label">Meetings Booked</label><input class="form-input" type="number" id="cr-meetings" value="4" oninput="calcCR()"></div>
+      <div style="flex:1"><label class="form-label">Leads Qualified</label><input class="form-input" type="number" id="cr-qualified" value="2" oninput="calcCR()"></div>
+    </div>
+    <div class="kpi-grid" id="cr-output">
+      <div class="kpi-card"><div class="kpi-val up" id="cr-reply-pct">12%</div><div class="kpi-label">Reply Rate</div></div>
+      <div class="kpi-card"><div class="kpi-val" id="cr-mtg-pct" style="color:var(--accent4)">4%</div><div class="kpi-label">Meeting Rate</div></div>
+      <div class="kpi-card"><div class="kpi-val" id="cr-qual-pct" style="color:var(--accent2)">2%</div><div class="kpi-label">Qualify Rate</div></div>
+      <div class="kpi-card"><div class="kpi-val up" id="cr-ratio">50</div><div class="kpi-label">Contacts per Lead</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:15px;margin-bottom:12px;">📊 Weekly KPI Dashboard</h3>
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-val" style="color:var(--accent)">85</div><div class="kpi-label">New Prospects</div><div class="kpi-trend up">↑ +12 vs last week</div></div>
+      <div class="kpi-card"><div class="kpi-val" style="color:var(--accent4)">23</div><div class="kpi-label">Outreach Sent</div><div class="kpi-trend up">↑ On target</div></div>
+      <div class="kpi-card"><div class="kpi-val" style="color:var(--accent3)">6</div><div class="kpi-label">Replies</div><div class="kpi-trend up">↑ 26% reply rate</div></div>
+      <div class="kpi-card"><div class="kpi-val" style="color:var(--accent5)">2</div><div class="kpi-label">Meetings Booked</div><div class="kpi-trend down">↓ Target: 3</div></div>
+    </div>
+  </div>
+  <button class="btn btn-primary btn-full" onclick="markModuleDone(5)">✅ Mark Module 5 Complete</button>
+</div>
+
+<!-- ===== MODULE 6: MEETINGS ===== -->
+<div class="page" id="page-m6">
+  <div class="section-header">
+    <div class="mod-chip" style="background:rgba(52,211,153,0.15);color:#34d399;">⬡ Module 6 · Meetings</div>
+    <h2>Booking Sales-Ready Meetings</h2>
+    <p>Qualify prospects and get the calendar invite confirmed.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:15px;margin-bottom:12px;">✅ BANT Qualification Framework</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Letter</th><th>Stands For</th><th>Question to Ask</th></tr></thead>
+        <tbody>
+          <tr><td><span style="color:var(--accent);font-weight:700">B</span></td><td>Budget</td><td>"Do you have a budget set aside for procurement improvement?"</td></tr>
+          <tr><td><span style="color:var(--accent2);font-weight:700">A</span></td><td>Authority</td><td>"Are you the decision-maker, or does someone else need to be involved?"</td></tr>
+          <tr><td><span style="color:var(--accent3);font-weight:700">N</span></td><td>Need</td><td>"What's your biggest pain point with your current purchasing process?"</td></tr>
+          <tr><td><span style="color:var(--accent4);font-weight:700">T</span></td><td>Timeline</td><td>"When are you looking to make a change or review this area?"</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:var(--text2);margin-top:10px;">A prospect qualifies if they have at least Budget + Need + some Authority. Timeline can be flexible.</p>
+  </div>
+
+  <div class="card card-green">
+    <h3 style="font-size:15px;margin-bottom:12px;">📅 Meeting Confirmation Template</h3>
+    <div class="template-box">Subject: Confirmed — Discovery Call [Date] [Time] GMT
+
+Hi [First Name],
+
+Great to connect! I've confirmed our 15-minute call for:
+
+📅 [Day, Date]
+⏰ [Time] GMT
+🔗 [Zoom/Teams Link]
+
+On the call we'll briefly cover:
+• Your current procurement setup
+• Where the biggest challenges sit
+• Whether our solution is a fit
+
+If anything changes, just let me know and we can reschedule easily.
+
+Looking forward to speaking!
+[Your Name]</div>
+    <button class="btn btn-outline btn-sm" onclick="copyTemplate(this)">📋 Copy Template</button>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:15px;margin-bottom:12px;">🛡️ Objection Handling Scenarios</h3>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:10px;">Tap each to reveal the response strategy:</p>
+    <div class="scenario" onclick="toggleScenario(this)">
+      <div class="scenario-q">"We already have a supplier we're happy with."</div>
+      <div class="scenario-a">Empathise and pivot: "That's great — our clients often felt the same. The question isn't whether to switch, it's whether you're getting the best value alongside your current suppliers. Can I show you what others in your sector are saving? Just 10 minutes."</div>
+      <div class="scenario-toggle">▼ Tap to reveal response</div>
+    </div>
+    <div class="scenario" onclick="toggleScenario(this)">
+      <div class="scenario-q">"I don't have time right now."</div>
+      <div class="scenario-a">"Completely understand — that's actually what we help solve. Can I send you a 60-second overview? Then if it's relevant, we can find 10 minutes in the next couple of weeks?"</div>
+      <div class="scenario-toggle">▼ Tap to reveal response</div>
+    </div>
+    <div class="scenario" onclick="toggleScenario(this)">
+      <div class="scenario-q">"Send me an email."</div>
+      <div class="scenario-a">"Of course! Just so I can make it relevant — what's the one area of procurement that causes the most friction right now? That'll help me tailor what I send you." (Gets them talking, builds context.)</div>
+      <div class="scenario-toggle">▼ Tap to reveal response</div>
+    </div>
+    <div class="scenario" onclick="toggleScenario(this)">
+      <div class="scenario-q">"We're not interested."</div>
+      <div class="scenario-a">"Totally fair — no pressure at all. Just out of curiosity, is that because you've already solved the supplier consolidation challenge, or it's just not a priority right now?" (Opens dialogue without being pushy.)</div>
+      <div class="scenario-toggle">▼ Tap to reveal response</div>
+    </div>
+  </div>
+  <button class="btn btn-primary btn-full" onclick="markModuleDone(6)">✅ Mark Module 6 Complete</button>
+</div>
+
+<!-- ===== MODULE 7: GROWTH ===== -->
+<div class="page" id="page-m7">
+  <div class="section-header">
+    <div class="mod-chip" style="background:rgba(251,191,36,0.15);color:#fbbf24;">⬡ Module 7 · Growth</div>
+    <h2>Growth & Commission Strategy</h2>
+    <p>Maximise your earnings and plan your career trajectory.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:15px;margin-bottom:14px;">💰 Commission Calculator</h3>
+    <div class="form-group"><label class="form-label">Hourly Rate (₹ or £)</label><input class="form-input" type="number" id="cc-rate" value="500" oninput="calcCommission()"></div>
+    <div class="form-group"><label class="form-label">Hours per Week</label><input class="form-input" type="number" id="cc-hours" value="40" oninput="calcCommission()"></div>
+    <div class="form-group"><label class="form-label">Meetings Booked per Month</label><input class="form-input" type="number" id="cc-meetings" value="8" oninput="calcCommission()"></div>
+    <div class="form-group"><label class="form-label">Commission per Qualified Meeting (₹ or £)</label><input class="form-input" type="number" id="cc-comm" value="2000" oninput="calcCommission()"></div>
+    <div class="form-group"><label class="form-label">Estimated Close Rate (%)</label><input class="form-input" type="number" id="cc-close" value="25" min="0" max="100" oninput="calcCommission()"></div>
+    <div class="calc-result">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div><div class="calc-result-val" id="cc-base">₹80,000</div><div class="calc-result-label">Monthly Base</div></div>
+        <div><div class="calc-result-val" id="cc-total-comm">₹16,000</div><div class="calc-result-label">Monthly Commission</div></div>
+      </div>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.2);">
+        <div class="calc-result-val" id="cc-total">₹96,000</div>
+        <div class="calc-result-label">Total Monthly Earnings</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-accent">
+    <h3 style="font-size:15px;margin-bottom:14px;">🚀 Career Progression Roadmap</h3>
+    <div class="roadmap">
+      <div class="roadmap-item">
+        <div class="roadmap-dot done"></div>
+        <div class="roadmap-title">Month 1–2: Lead Generator (Junior)</div>
+        <div class="roadmap-desc">Learn tools, build workflows, reach 5 qualified meetings/month. Base hourly pay.</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-dot"></div>
+        <div class="roadmap-title">Month 3–6: Lead Generator (Senior)</div>
+        <div class="roadmap-desc">10+ meetings/month, CRM ownership, A/B testing mastery. Commission unlocks.</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-dot future"></div>
+        <div class="roadmap-title">Month 6–12: SDR / BDR Hybrid</div>
+        <div class="roadmap-desc">Run discovery calls, qualify deals fully, hand to closers. Higher base + % of closed.</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-dot future"></div>
+        <div class="roadmap-title">Year 2+: Sales Closer / Growth Manager</div>
+        <div class="roadmap-desc">Full sales cycle ownership, team management, revenue targets. Major income jump.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-green">
+    <h3 style="font-size:15px;margin-bottom:12px;">📈 Income Growth Potential</h3>
+    <div class="bar-chart">
+      <div class="bar-row"><div class="bar-label">Month 1</div><div class="bar-track"><div class="bar-fill" style="width:25%;background:linear-gradient(90deg,#3b82f6,#6366f1)">₹80k</div></div></div>
+      <div class="bar-row"><div class="bar-label">Month 3</div><div class="bar-track"><div class="bar-fill" style="width:40%;background:linear-gradient(90deg,#3b82f6,#6366f1)">₹1.2L</div></div></div>
+      <div class="bar-row"><div class="bar-label">Month 6</div><div class="bar-track"><div class="bar-fill" style="width:60%;background:linear-gradient(90deg,#6366f1,#10b981)">₹1.8L</div></div></div>
+      <div class="bar-row"><div class="bar-label">Year 1</div><div class="bar-track"><div class="bar-fill" style="width:80%;background:linear-gradient(90deg,#10b981,#059669)">₹2.5L</div></div></div>
+      <div class="bar-row"><div class="bar-label">Year 2</div><div class="bar-track"><div class="bar-fill" style="width:95%;background:linear-gradient(90deg,#f59e0b,#d97706)">₹4L+</div></div></div>
+    </div>
+    <p style="font-size:11px;color:var(--text3);margin-top:10px;">Estimates based on performance benchmarks. Actual earnings vary by output and deal values.</p>
+  </div>
+  <button class="btn btn-success btn-full" onclick="markModuleDone(7)">🏆 Complete Final Module!</button>
+</div>
+
+</main>
+
+<!-- ===== GLOSSARY FLOATING BUTTON ===== -->
+<button class="glossary-btn" onclick="openGlossary()" title="Quick Reference Glossary">?</button>
+
+<!-- ===== GLOSSARY OVERLAY ===== -->
+<div class="glossary-overlay" id="glossaryOverlay" onclick="closeGlossary()"></div>
+
+<!-- ===== GLOSSARY PANEL ===== -->
+<div class="glossary-panel" id="glossaryPanel">
+  <div class="glossary-panel-header">
+    <div class="glossary-panel-title">📖 B2B Glossary</div>
+    <button class="glossary-close" onclick="closeGlossary()">✕ Close</button>
+  </div>
+  <div class="glossary-search">
+    <input type="text" id="glossarySearch" placeholder="Search terms..." oninput="filterGlossary()" />
+  </div>
+  <div class="glossary-list" id="glossaryList"></div>
+</div>
+
+<!-- ===== COMPLETION CELEBRATION ===== -->
+<div class="celebration" id="celebration">
+  <div class="celeb-trophy">🏆</div>
+  <div class="celeb-title">You Did It!</div>
+  <div class="celeb-sub">You've completed all 7 modules of the<br>B2B Sales Lead Generator Academy.<br>You're ready to generate leads for the UK market!</div>
+  <div class="celeb-stats">
+    <div class="celeb-stat"><div class="celeb-stat-val">7</div><div class="celeb-stat-label">Modules Done</div></div>
+    <div class="celeb-stat"><div class="celeb-stat-val">100%</div><div class="celeb-stat-label">Complete</div></div>
+    <div class="celeb-stat"><div class="celeb-stat-val">🇬🇧</div><div class="celeb-stat-label">UK Ready</div></div>
+  </div>
+  <div class="celeb-close">
+    <button class="btn btn-primary" onclick="closeCelebration()" style="padding:12px 32px;font-size:15px;">🚀 Start Generating Leads</button>
+  </div>
+</div>
+
+<!-- ===== BOTTOM NAV ===== -->
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="navigate('home',this)">
+    <span class="nav-icon">🏠</span><span class="nav-label">Home</span>
+  </button>
+  <button class="nav-item" onclick="navigate('m1',this)">
+    <span class="nav-icon">📚</span><span class="nav-label">Basics</span>
+  </button>
+  <button class="nav-item" onclick="navigate('m3',this)">
+    <span class="nav-icon">💼</span><span class="nav-label">LinkedIn</span>
+  </button>
+  <button class="nav-item" onclick="navigate('m5',this)">
+    <span class="nav-icon">🧪</span><span class="nav-label">Lab</span>
+  </button>
+  <button class="nav-item" onclick="navigate('m7',this)">
+    <span class="nav-icon">💰</span><span class="nav-label">Growth</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== PWA MANIFEST =====
+const manifestData = {
+  name: "LeadGen Pro — B2B Sales Academy",
+  short_name: "LeadGenPro",
+  description: "Complete B2B Sales Lead Generator learning app for UK market",
+  start_url: "/",
+  display: "standalone",
+  background_color: "#0f172a",
+  theme_color: "#3b82f6",
+  icons: [{src:"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%233b82f6'/><text y='.9em' font-size='80' x='10'>🎯</text></svg>",sizes:"192x192",type:"image/svg+xml"},{src:"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%233b82f6'/><text y='.9em' font-size='80' x='10'>🎯</text></svg>",sizes:"512x512",type:"image/svg+xml"}]
+};
+const manifestBlob = new Blob([JSON.stringify(manifestData)], {type:'application/json'});
+const manifestURL = URL.createObjectURL(manifestBlob);
+const link = document.createElement('link');
+link.rel = 'manifest'; link.href = manifestURL;
+document.head.appendChild(link);
+
+// ===== SERVICE WORKER =====
+if ('serviceWorker' in navigator) {
+  const swCode = `
+    const CACHE = 'leadgenpro-v1';
+    self.addEventListener('install', e => {
+      e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/'])));
+    });
+    self.addEventListener('fetch', e => {
+      e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).catch(() => new Response('<h1>Offline</h1><p>You are offline. This app works best with an internet connection for the first load.</p>', {headers:{'Content-Type':'text/html'}}))));
+    });
+  `;
+  const swBlob = new Blob([swCode], {type:'application/javascript'});
+  const swURL = URL.createObjectURL(swBlob);
+  navigator.serviceWorker.register(swURL).catch(()=>{});
+}
+
+// ===== INSTALL PROMPT =====
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); deferredPrompt = e;
+  document.getElementById('installBanner').style.display = 'flex';
+});
+function installPWA() {
+  if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt.userChoice.then(()=>{ document.getElementById('installBanner').style.display='none'; }); }
+}
+
+// ===== STATE =====
+const modules = [
+  {id:'m1',title:'B2B Fundamentals',icon:'📊',color:'#1e3a8a',lessons:'6 concepts'},
+  {id:'m2',title:'UK Market & SMEs',icon:'🇬🇧',color:'#064e3b',lessons:'5 topics'},
+  {id:'m3',title:'LinkedIn Mastery',icon:'💼',color:'#3730a3',lessons:'4 sections'},
+  {id:'m4',title:'CRM & Pipeline',icon:'🔄',color:'#7c2d12',lessons:'Interactive CRM'},
+  {id:'m5',title:'Outreach Lab',icon:'🧪',color:'#713f12',lessons:'A/B + Calculator'},
+  {id:'m6',title:'Booking Meetings',icon:'📅',color:'#14532d',lessons:'BANT + Templates'},
+  {id:'m7',title:'Growth & Commission',icon:'💰',color:'#581c87',lessons:'Calculator + Roadmap'},
+];
+let completedModules = JSON.parse(localStorage.getItem('completedModules')||'[]');
+
+function renderModules() {
+  const list = document.getElementById('moduleList');
+  const modColors = ['#60a5fa','#34d399','#818cf8','#f87171','#fbbf24','#34d399','#fbbf24'];
+  list.innerHTML = modules.map((m,i) => `
+    <div class="module-card ${completedModules.includes(i+1)?'done':''}" data-mod="${i+1}" onclick="navigate('${m.id}', null)">
+      <div class="module-icon">${m.icon}</div>
+      <div class="module-info">
+        <div class="module-title">Module ${i+1}: ${m.title}</div>
+        <div class="module-meta">${m.lessons}</div>
+      </div>
+      <div class="module-status" style="color:${completedModules.includes(i+1)?'#34d399':'var(--text3)'}">${completedModules.includes(i+1)?'✅':'›'}</div>
+    </div>
+  `).join('');
+  updateProgress();
+}
+
+function updateProgress() {
+  const pct = Math.round((completedModules.length/7)*100);
+  const bar = document.getElementById('totalBar');
+  const badge = document.getElementById('globalPct');
+  requestAnimationFrame(()=>{
+    bar.style.width = pct+'%';
+    if(pct===100) bar.classList.add('complete');
+  });
+  document.getElementById('totalProgress').textContent = completedModules.length+' / 7 modules';
+  badge.textContent = pct+'% Done';
+  // animate badge pop
+  badge.classList.remove('pop');
+  void badge.offsetWidth;
+  badge.classList.add('pop');
+  if(pct===100) badge.classList.add('complete');
+  else badge.classList.remove('complete');
+}
+
+function markModuleDone(n) {
+  if(!completedModules.includes(n)) { completedModules.push(n); localStorage.setItem('completedModules',JSON.stringify(completedModules)); }
+  renderModules();
+  showToast('🎉 Module '+n+' Complete! Well done!');
+  if(completedModules.length === 7) {
+    setTimeout(showCelebration, 1200);
+  } else {
+    setTimeout(()=>navigate('home',document.querySelector('.nav-item')),1500);
+  }
+}
+
+// ===== NAVIGATION =====
+// Maps every page id to the nav button index (0=Home,1=M1,2=M3,3=M5,4=M7)
+const navMap = {home:0, m1:1, m2:1, m3:2, m4:2, m5:3, m6:3, m7:4};
+function navigate(pageId, navEl) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+pageId).classList.add('active');
+  // highlight correct nav item based on navMap, ignoring passed navEl for accuracy
+  const navItems = document.querySelectorAll('.nav-item');
+  navItems.forEach(n=>n.classList.remove('active'));
+  const targetIdx = navMap[pageId] ?? 0;
+  const targetNav = navItems[targetIdx];
+  if(targetNav) {
+    targetNav.classList.add('active');
+    const icon = targetNav.querySelector('.nav-icon');
+    if(icon) { icon.style.animation='none'; void icon.offsetWidth; icon.style.animation=''; }
+  }
+  window.scrollTo(0,0);
+  // re-trigger staggered bar chart animations on page enter
+  setTimeout(()=>{
+    document.querySelectorAll('#page-'+pageId+' .bar-row').forEach(row => {
+      const fill = row.querySelector('.bar-fill');
+      if (!fill) return;
+      fill.style.animation = 'none';
+      void fill.offsetWidth;
+      fill.style.animation = '';
+    });
+  }, 60);
+}
+
+// ===== TABS =====
+function switchTab(el, moduleId) {
+  const parent = el.parentElement;
+  const tabs = parent.querySelectorAll('.tab');
+  const idx = Array.from(tabs).indexOf(el);
+  tabs.forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('[id^="'+moduleId+'-tab"]').forEach((c,i)=>{c.style.display=i===idx?'block':'none';});
+}
+
+// ===== THEME =====
+let dark = true;
+function toggleTheme() {
+  dark = !dark;
+  document.body.classList.toggle('light',!dark);
+  document.querySelector('.theme-btn').textContent = dark?'🌙':'☀️';
+}
+
+// ===== CHECKLIST — persistent =====
+function toggleCheck(li) {
+  li.classList.toggle('checked');
+  saveChecklists();
+}
+
+function saveChecklists() {
+  const state = {};
+  document.querySelectorAll('.checklist').forEach(ul => {
+    const page = ul.closest('.page');
+    const key = (page ? page.id : 'global') + '_' + Array.from(document.querySelectorAll('.checklist')).indexOf(ul);
+    state[key] = Array.from(ul.querySelectorAll('li')).map(li => li.classList.contains('checked'));
+  });
+  localStorage.setItem('checklistState', JSON.stringify(state));
+}
+
+function restoreChecklists() {
+  const raw = localStorage.getItem('checklistState');
+  if (!raw) return;
+  const state = JSON.parse(raw);
+  document.querySelectorAll('.checklist').forEach((ul, idx) => {
+    const page = ul.closest('.page');
+    const key = (page ? page.id : 'global') + '_' + idx;
+    if (!state[key]) return;
+    ul.querySelectorAll('li').forEach((li, i) => {
+      if (state[key][i]) li.classList.add('checked');
+    });
+  });
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ===== ANIMATE NUMBER =====
+function animateNum(el, endVal, prefix='', suffix='', duration=400) {
+  const startVal = 0;
+  const startTime = performance.now();
+  function update(now) {
+    const elapsed = now - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.round(startVal + (endVal - startVal) * eased);
+    el.textContent = prefix + current.toLocaleString() + suffix;
+    el.classList.remove('num-update');
+    void el.offsetWidth;
+    el.classList.add('num-update');
+    if (progress < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+function flashNum(el) {
+  el.classList.remove('num-update');
+  void el.offsetWidth;
+  el.classList.add('num-update');
+}
+function generateICP() {
+  const size = document.getElementById('icp-size').value;
+  const industry = document.getElementById('icp-industry').value;
+  const title = document.getElementById('icp-title').value;
+  const pain = document.getElementById('icp-pain').value;
+  const sizeMap = {micro:'1–9 employees',small:'10–49 employees',medium:'50–249 employees'};
+  document.getElementById('icp-output').innerHTML = `
+    <div class="card card-green" style="margin-top:0;">
+      <div class="badge badge-green">🎯 Your ICP Profile</div>
+      <div class="info-row"><span class="info-key">Company Size</span><span class="info-val">${sizeMap[size]}</span></div>
+      <div class="info-row"><span class="info-key">Industry</span><span class="info-val">${industry}</span></div>
+      <div class="info-row"><span class="info-key">Target Contact</span><span class="info-val">${title}</span></div>
+      <div class="info-row"><span class="info-key">Pain Point</span><span class="info-val">${pain}</span></div>
+      <div class="info-row"><span class="info-key">LinkedIn Search</span><span class="info-val">"${title}" AND "${industry}" AND UK</span></div>
+      <div class="info-row"><span class="info-key">Outreach Angle</span><span class="info-val">Focus on: ${pain}</span></div>
+    </div>
+  `;
+  showToast('✅ ICP Generated!');
+}
+
+// ===== MESSAGE BUILDER =====
+const templates = {
+  connect: (n,i,c) => `Hi ${n||'[Name]'},\n\nI noticed your work in ${i||'[industry]'} at ${c||'[Company]'}. I help UK SMEs simplify procurement and reduce supplier overheads. Would love to connect and share some relevant insights.`,
+  first: (n,i,c) => `Hi ${n||'[Name]'},\n\nThanks for connecting! I work with UK ${i||'[industry]'} businesses like ${c||'[Company]'} to consolidate supplier bases and unlock smarter spending.\n\nQuick question — are you currently managing multiple supplier relationships? We've helped similar companies reduce procurement costs by 15–30%.\n\nWorth a 15-minute chat this week?`,
+  followup: (n,i,c) => `Hi ${n||'[Name]'},\n\nJust following up on my message from earlier this week. I know procurement isn't always top of mind — but with Q1 budgets approaching, many of our UK ${i||'[industry]'} clients are getting ahead of their supplier reviews.\n\nWould it be okay to send a quick overview of how we helped ${c||'similar companies'}? No commitment needed.`
+};
+function buildMessage() {
+  const n = document.getElementById('mb-name').value;
+  const i = document.getElementById('mb-industry').value;
+  const c = document.getElementById('mb-company').value;
+  const type = document.getElementById('mb-type').value;
+  document.getElementById('mb-output').textContent = templates[type](n,i,c);
+}
+function copyMessage() {
+  const text = document.getElementById('mb-output').textContent;
+  navigator.clipboard.writeText(text).then(()=>showToast('📋 Message copied to clipboard!')).catch(()=>{
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    showToast('📋 Message copied!');
+  });
+}
+function copyTemplate(btn) {
+  const box = btn.previousElementSibling;
+  const text = box ? box.textContent : '';
+  navigator.clipboard.writeText(text).then(()=>showToast('📋 Template copied to clipboard!')).catch(()=>{
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    showToast('📋 Template copied!');
+  });
+}
+
+// ===== CRM =====
+function updateCRMEmpty() {
+  const tbody = document.getElementById('crm-tbody');
+  const empty = document.getElementById('crm-empty');
+  const table = document.getElementById('crm-table');
+  const hasRows = tbody.rows.length > 0;
+  table.style.display = hasRows ? '' : 'none';
+  empty.style.display = hasRows ? 'none' : 'block';
+}
+
+function addCRMLead() {
+  const name = document.getElementById('crm-name').value.trim();
+  const company = document.getElementById('crm-company').value.trim();
+  const stage = document.getElementById('crm-stage').value;
+  if(!name||!company){showToast('⚠️ Please fill name and company');return;}
+  const stageColors = {'Prospect':'badge-blue','Contacted':'badge-blue','Engaged':'badge-amber','Meeting Booked':'badge-green','Handed to Sales':'badge-green'};
+  const tbody = document.getElementById('crm-tbody');
+  const tr = document.createElement('tr');
+  tr.style.animation = 'fadeIn 0.3s ease';
+  tr.innerHTML = `<td>${name}</td><td>${company}</td><td><span class="badge ${stageColors[stage]||'badge-blue'}">${stage}</span></td><td><button class="btn btn-sm btn-outline" onclick="removeCRMRow(this)">Remove</button></td>`;
+  tbody.appendChild(tr);
+  document.getElementById('crm-name').value='';
+  document.getElementById('crm-company').value='';
+  updateCRMEmpty();
+  showToast('✅ Lead added to CRM!');
+}
+
+function removeCRMRow(btn) {
+  const tr = btn.closest('tr');
+  tr.style.transition = 'opacity 0.2s, transform 0.2s';
+  tr.style.opacity = '0';
+  tr.style.transform = 'translateX(12px)';
+  setTimeout(()=>{ tr.remove(); updateCRMEmpty(); }, 220);
+  showToast('🗑️ Lead removed');
+}
+
+// ===== A/B TEST =====
+function runAB() {
+  const a = parseFloat(document.getElementById('ab-a-rate').value)||0;
+  const b = parseFloat(document.getElementById('ab-b-rate').value)||0;
+  document.getElementById('ab-pct-a').textContent = a+'%';
+  document.getElementById('ab-pct-b').textContent = b+'%';
+  document.getElementById('ab-name-a').textContent = document.getElementById('ab-a').value.substring(0,30)+'...';
+  document.getElementById('ab-name-b').textContent = document.getElementById('ab-b').value.substring(0,30)+'...';
+  const cardA = document.getElementById('ab-card-a');
+  const cardB = document.getElementById('ab-card-b');
+  if(a>b) {
+    cardA.classList.add('winner'); cardB.classList.remove('winner');
+    cardA.querySelector('.ab-label').textContent='⭐ Winner A';
+    cardB.querySelector('.ab-label').textContent='Version B';
+  } else {
+    cardB.classList.add('winner'); cardA.classList.remove('winner');
+    cardB.querySelector('.ab-label').textContent='⭐ Winner B';
+    cardA.querySelector('.ab-label').textContent='Version A';
+  }
+}
+
+// ===== CONVERSION RATE CALC =====
+function calcCR() {
+  const contacted = parseFloat(document.getElementById('cr-contacted').value)||1;
+  const replies = parseFloat(document.getElementById('cr-replies').value)||0;
+  const meetings = parseFloat(document.getElementById('cr-meetings').value)||0;
+  const qualified = parseFloat(document.getElementById('cr-qualified').value)||0;
+  const els = [
+    {id:'cr-reply-pct', val: Math.round((replies/contacted)*100)+'%'},
+    {id:'cr-mtg-pct', val: Math.round((meetings/contacted)*100)+'%'},
+    {id:'cr-qual-pct', val: Math.round((qualified/contacted)*100)+'%'},
+    {id:'cr-ratio', val: qualified>0?Math.round(contacted/qualified)+'':'—'},
+  ];
+  els.forEach(({id,val})=>{
+    const el = document.getElementById(id);
+    el.textContent = val;
+    flashNum(el);
+  });
+}
+
+// ===== COMMISSION CALC =====
+function calcCommission() {
+  const rate = parseFloat(document.getElementById('cc-rate').value)||0;
+  const hours = parseFloat(document.getElementById('cc-hours').value)||0;
+  const meetings = parseFloat(document.getElementById('cc-meetings').value)||0;
+  const comm = parseFloat(document.getElementById('cc-comm').value)||0;
+  const base = rate * hours * 4;
+  const totalComm = meetings * comm;
+  const total = base + totalComm;
+  const fmt = n => n>=100000?'₹'+Math.round(n/1000)+'k':'₹'+n.toLocaleString();
+  const baseEl = document.getElementById('cc-base');
+  const commEl = document.getElementById('cc-total-comm');
+  const totEl = document.getElementById('cc-total');
+  baseEl.textContent = fmt(base); flashNum(baseEl);
+  commEl.textContent = fmt(totalComm); flashNum(commEl);
+  totEl.textContent = fmt(total); flashNum(totEl);
+}
+
+// ===== OBJECTION SCENARIOS =====
+function toggleScenario(el) {
+  el.classList.toggle('open');
+  const toggle = el.querySelector('.scenario-toggle');
+  toggle.textContent = el.classList.contains('open')?'▲ Tap to hide':'▼ Tap to reveal response';
+}
+
+// ===== DAILY ACTIONS =====
+const DAILY_ACTIONS_KEY = 'dailyActions';
+const DAILY_DATE_KEY = 'dailyDate';
+const DAILY_STREAK_KEY = 'dailyStreak';
+
+function getTodayStr() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function initDaily() {
+  const today = getTodayStr();
+  const savedDate = localStorage.getItem(DAILY_DATE_KEY);
+  // Auto-reset if it's a new day
+  if (savedDate !== today) {
+    // If yesterday was completed (all 5 done), increment streak
+    const prev = JSON.parse(localStorage.getItem(DAILY_ACTIONS_KEY) || '[]');
+    const streak = parseInt(localStorage.getItem(DAILY_STREAK_KEY) || '0');
+    if (prev.filter(Boolean).length === 5) {
+      localStorage.setItem(DAILY_STREAK_KEY, streak + 1);
+    } else if (savedDate && savedDate !== today) {
+      // Missed a day — reset streak
+      const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
+      if (savedDate !== yesterday.toISOString().slice(0, 10)) {
+        localStorage.setItem(DAILY_STREAK_KEY, '0');
+      }
+    }
+    localStorage.setItem(DAILY_DATE_KEY, today);
+    localStorage.setItem(DAILY_ACTIONS_KEY, JSON.stringify([false,false,false,false,false]));
+  }
+  renderDaily();
+}
+
+function renderDaily() {
+  const state = JSON.parse(localStorage.getItem(DAILY_ACTIONS_KEY) || '[]');
+  const streak = parseInt(localStorage.getItem(DAILY_STREAK_KEY) || '0');
+  const items = document.querySelectorAll('.daily-item');
+  items.forEach((item, i) => {
+    item.classList.toggle('done', !!state[i]);
+  });
+  document.getElementById('streakCount').textContent = streak;
+  const d = new Date();
+  document.getElementById('dailyDate').textContent = d.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'});
+}
+
+function toggleDaily(el, idx) {
+  const state = JSON.parse(localStorage.getItem(DAILY_ACTIONS_KEY) || '[false,false,false,false,false]');
+  state[idx] = !state[idx];
+  localStorage.setItem(DAILY_ACTIONS_KEY, JSON.stringify(state));
+  renderDaily();
+  const allDone = state.every(Boolean);
+  if (allDone) showToast('⚡ All daily actions complete! Great work!');
+}
+
+function resetDaily() {
+  localStorage.setItem(DAILY_ACTIONS_KEY, JSON.stringify([false,false,false,false,false]));
+  renderDaily();
+  showToast('↺ Daily actions reset');
+}
+
+// ===== GLOSSARY =====
+const glossaryTerms = [
+  {word:'B2B',def:'Business-to-Business. Selling products or services from one company to another, rather than to consumers.'},
+  {word:'B2C',def:'Business-to-Consumer. Selling directly to individual end-users rather than companies.'},
+  {word:'ICP',def:'Ideal Customer Profile. A detailed description of the perfect company you want to target — size, industry, pain points, and decision-maker title.'},
+  {word:'Lead',def:'A person or company that has shown interest in your product or fits your ICP. Not yet a customer.'},
+  {word:'Prospect',def:'A qualified lead — someone who meets your ICP criteria and may be a real sales opportunity.'},
+  {word:'MQL',def:'Marketing Qualified Lead. A lead who has engaged with marketing content and is more likely to become a customer.'},
+  {word:'SQL',def:'Sales Qualified Lead. A prospect vetted by the sales team as ready for a direct sales conversation.'},
+  {word:'SDR',def:'Sales Development Representative. Focuses on outbound prospecting and qualifying leads before passing them to closers.'},
+  {word:'BDR',def:'Business Development Representative. Similar to SDR — builds pipeline through cold outreach and networking.'},
+  {word:'BANT',def:'Budget, Authority, Need, Timeline. A qualification framework to assess if a prospect is worth pursuing.'},
+  {word:'CRM',def:'Customer Relationship Management. Software (e.g. HubSpot, Salesforce) to track leads, contacts, and deals.'},
+  {word:'Pipeline',def:'The collection of leads and deals at various stages of the sales process.'},
+  {word:'Outreach',def:'Proactive contact with prospects via LinkedIn messages, email, or calls to initiate a conversation.'},
+  {word:'Boolean Search',def:'A search method using operators (AND, OR, NOT) to build precise LinkedIn or Google searches.'},
+  {word:'Procurement',def:'The process of finding, agreeing terms for, and buying goods or services for a business.'},
+  {word:'Conversion Rate',def:'The percentage of prospects who move from one stage to the next (e.g. contacted → replied).'},
+  {word:'KPI',def:'Key Performance Indicator. A measurable value showing how well you\'re achieving targets (e.g. meetings booked per week).'},
+  {word:'Follow-up',def:'A message sent after an initial outreach to re-engage a prospect who hasn\'t responded.'},
+  {word:'Discovery Call',def:'A first sales call to learn about a prospect\'s needs, challenges, and fit for your solution.'},
+  {word:'Value Proposition',def:'A clear statement explaining how your product solves problems and what benefit it delivers.'},
+  {word:'Cold Outreach',def:'Contacting prospects who have never heard of you or expressed prior interest.'},
+  {word:'Warm Lead',def:'A prospect who has already shown some interest — liked a post, opened an email, or replied once.'},
+  {word:'SME',def:'Small and Medium Enterprise. UK definition: companies with fewer than 250 employees.'},
+  {word:'GMT',def:'Greenwich Mean Time. The UK\'s standard timezone. Your working hours must align with this.'},
+  {word:'Sequence',def:'A pre-planned series of touchpoints (email + LinkedIn + call) sent over several days to a prospect.'},
+];
+
+function renderGlossary(filter = '') {
+  const list = document.getElementById('glossaryList');
+  const filtered = filter
+    ? glossaryTerms.filter(t => t.word.toLowerCase().includes(filter.toLowerCase()) || t.def.toLowerCase().includes(filter.toLowerCase()))
+    : glossaryTerms;
+  if (filtered.length === 0) {
+    list.innerHTML = '<div style="padding:24px;text-align:center;color:var(--text3);font-size:13px;">No terms found for "' + filter + '"</div>';
+    return;
+  }
+  list.innerHTML = filtered.map(t => `
+    <div class="glossary-term">
+      <div class="glossary-word">${t.word}</div>
+      <div class="glossary-def">${t.def}</div>
+    </div>
+  `).join('');
+}
+
+function filterGlossary() {
+  renderGlossary(document.getElementById('glossarySearch').value);
+}
+
+function openGlossary() {
+  renderGlossary();
+  document.getElementById('glossaryPanel').classList.add('open');
+  document.getElementById('glossaryOverlay').classList.add('show');
+  setTimeout(() => document.getElementById('glossarySearch').focus(), 400);
+}
+
+function closeGlossary() {
+  document.getElementById('glossaryPanel').classList.remove('open');
+  document.getElementById('glossaryOverlay').classList.remove('show');
+  document.getElementById('glossarySearch').value = '';
+}
+
+// ===== COMPLETION CELEBRATION =====
+function launchConfetti() {
+  const colors = ['#60a5fa','#34d399','#fbbf24','#f87171','#818cf8','#fff'];
+  const cel = document.getElementById('celebration');
+  for (let i = 0; i < 60; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.cssText = `
+      left:${Math.random()*100}%;
+      top:-10px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${1.5 + Math.random()*2}s;
+      animation-delay:${Math.random()*1.2}s;
+      transform:rotate(${Math.random()*360}deg);
+      width:${6+Math.random()*8}px;
+      height:${6+Math.random()*8}px;
+      border-radius:${Math.random()>0.5?'50%':'2px'};
+    `;
+    cel.appendChild(piece);
+    setTimeout(() => piece.remove(), 4000);
+  }
+}
+
+function showCelebration() {
+  const cel = document.getElementById('celebration');
+  cel.classList.add('show');
+  launchConfetti();
+}
+
+function closeCelebration() {
+  document.getElementById('celebration').classList.remove('show');
+  navigate('home', document.querySelector('.nav-item'));
+}
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+  renderModules();
+  buildMessage();
+  calcCR();
+  calcCommission();
+  runAB();
+  restoreChecklists();
+  initDaily();
+});
+</script>
+</body>
+</html>
